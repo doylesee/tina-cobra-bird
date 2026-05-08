@@ -15,9 +15,21 @@ export default async function Page({
 }: {
   params: { filename: string[] };
 }) {
+  // 1. Fetch Page data
   const data = await client.queries.page({
     relativePath: `${params.filename}.mdx`,
   });
 
-  return <ClientPage {...data} />;
+  // 2. Fetch all Categories
+  // const categoryData = await client.queries.categoryConnection();
+
+  // 3. Clean up the category data into a simple array
+  // const categories = categoryData.data.categoryConnection.edges?.map(edge => edge?.node) || [];
+
+  return (
+    <ClientPage 
+      {...data}
+      // categories={categories} // Pass them down here!
+    />
+  );
 }
